@@ -1046,9 +1046,9 @@ bool DynamicPartitionControlAndroid::ValidateBlockDevice(
     LOG(ERROR) << "ioctl failed to get size for " << block_name;
     return false;
   }
-  if (block_partition_size != manifest_block_size) {
+  if (block_partition_size < manifest_block_size) {
     LOG(ERROR) << block_name << " partition size: " << block_partition_size
-               << " does not match manifest block size: "
+               << " is smaller than manifest block size: "
                << manifest_block_size;
     return false;
   }
